@@ -32,8 +32,8 @@ export function ParticlesBackground() {
       opacity: number;
 
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        this.x = Math.random() * (canvas?.width || 0);
+        this.y = Math.random() * (canvas?.height || 0);
         this.size = Math.random() * 2 + 0.5;
         this.speedX = Math.random() * 0.5 - 0.25;
         this.speedY = Math.random() * 0.5 - 0.25;
@@ -44,15 +44,15 @@ export function ParticlesBackground() {
         this.x += this.speedX;
         this.y += this.speedY;
 
-        if (this.x > canvas.width) this.x = 0;
-        else if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        else if (this.y < 0) this.y = canvas.height;
+        if (this.x > (canvas?.width || 0)) this.x = 0;
+        else if (this.x < 0) this.x = (canvas?.width || 0);
+        if (this.y > (canvas?.height || 0)) this.y = 0;
+        else if (this.y < 0) this.y = (canvas?.height || 0);
       }
 
       draw() {
         if (!ctx) return;
-        ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`; // Using primary color (violet)
+        ctx.fillStyle = `rgba(239, 68, 68, ${this.opacity})`; // Updated to Red-500
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
